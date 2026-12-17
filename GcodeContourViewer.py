@@ -13,7 +13,8 @@ ESTIMATE_KEY = "-ESTIMATE-"
 def load_toolpath(filename):
 	"""Parse basic modal G0/G1 moves into absolute X/Y points."""
 	points = []
-	x = y = z = f = 0.0
+	x = y = z = 0.0
+	f = 100.0
 	motion = None
 
 	with open(filename, encoding = "utf-8", errors = "replace") as source:
@@ -69,8 +70,8 @@ def draw_toolpath(graph, points):
 		# to allow for accelaration and decelaration of the axes motors
 		if x == previous[0] and y == previous[1] and z != previous_z:
 			processing_time += abs(z - previous_z) / (f * 0.8 / 60.0)
-		elif (x != previous[0] or y != previous[1]) and z == previous_z:
-			processing_time += sqrt((abs(x - previous[0]) ** 2) + (abs(y - previous[1]) ** 2)) / (f * 0.7 / 60.0)
+		elif x != previous[0] or y != previous[1] or z != previous_z:
+			processing_time += sqrt((abs(x - previous[0]) ** 2) + (abs(y - previous[1]) ** 2) + (abs(z - previous_z) ** 2)) / (f * 0.7 / 60.0)
 		elif x == previous[0] and y == previous[1] and z == previous_z:
 			pass
 		else:
